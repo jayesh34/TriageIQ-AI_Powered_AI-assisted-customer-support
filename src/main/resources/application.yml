@@ -1,0 +1,139 @@
+spring:
+  application:
+    name: triageiq
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${TRIAGEIQ_DATABASE_URL:jdbc:postgresql://localhost:5432/triageiq}
+    username: ${TRIAGEIQ_DATABASE_USERNAME}
+    password: ${TRIAGEIQ_DATABASE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${TRIAGEIQ_JWT_ISSUER:http://localhost:8080}
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        enabled: ${OPENAI_CHAT_ENABLED:false}
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+      embedding:
+        enabled: false
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+      image:
+        enabled: false
+      audio:
+        transcription:
+          enabled: false
+        speech:
+          enabled: false
+      moderation:
+        enabled: false
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      chat:
+        enabled: ${ANTHROPIC_CHAT_ENABLED:false}
+        options:
+          model: ${ANTHROPIC_CHAT_MODEL:claude-3-5-sonnet-latest}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_CHAT_MODEL:llama3.2:1b}
+      embedding:
+        enabled: true
+        options:
+          model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+    vectorstore:
+      pgvector:
+        dimensions: 768
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+triageiq:
+  auth:
+    demo-users-enabled: ${TRIAGEIQ_DEMO_USERS_ENABLED:false}
+    public-base-url: ${TRIAGEIQ_PUBLIC_BASE_URL:http://localhost:8080}
+  bootstrap:
+    tenant-name: ${TRIAGEIQ_BOOTSTRAP_TENANT_NAME:}
+    tenant-slug: ${TRIAGEIQ_BOOTSTRAP_TENANT_SLUG:}
+    admin-email: ${TRIAGEIQ_BOOTSTRAP_ADMIN_EMAIL:}
+    admin-name: ${TRIAGEIQ_BOOTSTRAP_ADMIN_NAME:}
+    admin-password: ${TRIAGEIQ_BOOTSTRAP_ADMIN_PASSWORD:}
+  pipeline:
+    poll-interval: ${TRIAGEIQ_PIPELINE_POLL_INTERVAL:1000}
+  jwt:
+    secret: ${TRIAGEIQ_JWT_SECRET}
+  encryption:
+    aes-gcm-key: ${TRIAGEIQ_AES_GCM_KEY}
+  pii:
+    ttl-hours: ${TRIAGEIQ_PII_TTL_HOURS:24}
+  llm:
+    provider: ${TRIAGEIQ_LLM_PROVIDER:ollama}
+  rag:
+    top-k: 5
+    threshold: ${TRIAGEIQ_RAG_SIMILARITY_THRESHOLD:0.7}
+  triage:
+    draft-min-confidence: ${TRIAGEIQ_DRAFT_MIN_CONFIDENCE:0.6}
+  alerts:
+    p0-webhook-url: ${TRIAGEIQ_P0_WEBHOOK_URL:}
+  delivery:
+    email:
+      enabled: ${TRIAGEIQ_SMTP_ENABLED:false}
+      auto-reply-enabled: ${TRIAGEIQ_AI_AUTO_REPLY_ENABLED:false}
+      host: ${TRIAGEIQ_SMTP_HOST:}
+      port: ${TRIAGEIQ_SMTP_PORT:587}
+      username: ${TRIAGEIQ_SMTP_USERNAME:}
+      password: ${TRIAGEIQ_SMTP_PASSWORD:}
+      from: ${TRIAGEIQ_SMTP_FROM:}
+      auth: ${TRIAGEIQ_SMTP_AUTH:true}
+      starttls: ${TRIAGEIQ_SMTP_STARTTLS:true}
+      poll-interval: ${TRIAGEIQ_EMAIL_POLL_INTERVAL:5000}
+
+resilience4j:
+  retry:
+    instances:
+      llm:
+        max-attempts: 3
+        wait-duration: 500ms
+        enable-exponential-backoff: true
+        retry-exceptions:
+          - java.lang.RuntimeException
+  circuitbreaker:
+    instances:
+      llm:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s

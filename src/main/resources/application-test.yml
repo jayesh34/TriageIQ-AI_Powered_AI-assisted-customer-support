@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/triageiq_test
+    username: triageiq
+    password: triageiq
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+triageiq:
+  llm:
+    provider: ollama

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>TriageIQ | Support workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="TriageIQ home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span class="brand-copy"><strong>TriageIQ</strong><small>Support workspace</small></span>
+    </a>
+    <div id="session" class="session hidden">
+      <span class="online-indicator" aria-hidden="true"></span>
+      <span id="whoami"></span>
+      <button id="logout" class="button button-quiet" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="login-panel" class="login-layout">
+      <div class="login-intro">
+        <p class="eyebrow">CUSTOMER SUPPORT, IN ONE PLACE</p>
+        <h1>Resolve customer issues with confidence.</h1>
+        <p class="login-description">TriageIQ helps your support team organize requests, find relevant guidance, and prepare replies for human review.</p>
+        <div class="login-points">
+          <div><span class="point-icon" aria-hidden="true">01</span><span><strong>Understand every request</strong><small>AI helps categorize and prioritize incoming tickets.</small></span></div>
+          <div><span class="point-icon" aria-hidden="true">02</span><span><strong>Keep people in control</strong><small>Agents review replies by default; safe automatic replies are optional.</small></span></div>
+        </div>
+      </div>
+      <div class="card login-card">
+        <div id="login-options">
+          <p class="eyebrow">WORKSPACE ACCESS</p>
+          <h2>Welcome back</h2>
+          <p class="muted">Sign in with your workspace account.</p>
+          <form id="login-form" class="form">
+            <label>Workspace
+              <input name="tenantSlug" value="acme" required autocomplete="organization" placeholder="e.g. acme">
+              <small>Enter your workspace slug.</small>
+            </label>
+            <label>Email address
+              <input name="email" type="email" required autocomplete="username" placeholder="you@company.com">
+            </label>
+            <label>Password
+              <input name="password" type="password" required autocomplete="current-password" placeholder="Your password">
+            </label>
+            <button class="button button-primary button-wide" type="submit">Sign in to workspace</button>
+          </form>
+          <p id="login-error" class="error" role="alert"></p>
+          <div class="auth-link-row">
+            <button class="text-button" data-auth-panel="forgot-panel" type="button">Forgot password?</button>
+            <button class="text-button" data-auth-panel="customer-signup-panel" type="button">Create customer account</button>
+          </div>
+          <div class="login-help">
+            <strong>Register a company</strong>
+            <span>Start a new workspace and become its first administrator.</span>
+            <button class="text-button" data-auth-panel="company-signup-panel" type="button">Create a workspace</button>
+          </div>
+        </div>
+        <section id="customer-signup-panel" class="auth-panel hidden">
+          <p class="eyebrow">CUSTOMER ACCOUNT</p><h2>Create your account</h2>
+          <p class="muted">Join your company's existing workspace. Your account will have customer access only.</p>
+          <form id="customer-signup-form" class="form">
+            <label>Company workspace
+              <input name="workspaceSlug" list="workspace-options" required maxlength="100" autocomplete="organization" placeholder="Type your company name or workspace slug">
+              <datalist id="workspace-options"></datalist>
+              <small id="workspace-search-help" class="form-help">Type at least 2 characters to find an existing company workspace. You can also enter its exact slug.</small>
+            </label>
+            <label>Full name<input name="fullName" required maxlength="255" autocomplete="name"></label>
+            <label>Work email<input name="email" type="email" required maxlength="255" autocomplete="email"></label>
+            <label>Password<input name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+            <small class="form-help">We will email a verification link before you can sign in.</small>
+            <button class="button button-primary button-wide" type="submit">Create customer account</button>
+          </form>
+          <p id="customer-signup-error" class="error" role="alert"></p>
+          <button id="resend-verification" class="text-button" type="button">Resend verification email</button>
+          <button class="text-button auth-back" data-auth-panel="login-options" type="button">Back to sign in</button>
+        </section>
+        <section id="company-signup-panel" class="auth-panel hidden">
+          <p class="eyebrow">NEW WORKSPACE</p><h2>Register your company</h2>
+          <p class="muted">Verify your email to create a workspace and its first administrator account.</p>
+          <form id="company-signup-form" class="form">
+            <label>Company name<input name="companyName" required maxlength="255" autocomplete="organization"></label>
+            <label>Workspace slug<input name="workspaceSlug" required maxlength="100" placeholder="e.g. acme-support"></label>
+            <label>Administrator name<input name="adminName" required maxlength="255" autocomplete="name"></label>
+            <label>Administrator email<input name="adminEmail" type="email" required maxlength="255" autocomplete="email"></label>
+            <label>Password<input name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+            <small class="form-help">The first verified company account receives ADMIN access.</small>
+            <button class="button button-primary button-wide" type="submit">Verify email and create workspace</button>
+          </form>
+          <p id="company-signup-error" class="error" role="alert"></p>
+          <button id="resend-company-verification" class="text-button" type="button">Resend company verification email</button>
+          <button class="text-button auth-back" data-auth-panel="login-options" type="button">Back to sign in</button>
+        </section>
+        <section id="forgot-panel" class="auth-panel hidden">
+          <p class="eyebrow">ACCOUNT RECOVERY</p><h2>Reset your password</h2>
+          <p class="muted">Enter your workspace and email. If the account exists, we will send a secure reset link.</p>
+          <form id="forgot-form" class="form">
+            <label>Workspace slug<input name="tenantSlug" required maxlength="100" placeholder="e.g. acme"></label>
+            <label>Email address<input name="email" type="email" required maxlength="255" autocomplete="email"></label>
+            <button class="button button-primary button-wide" type="submit">Send reset link</button>
+          </form>
+          <p id="forgot-message" class="notice" role="status"></p>
+          <p id="forgot-error" class="error" role="alert"></p>
+          <button class="text-button auth-back" data-auth-panel="login-options" type="button">Back to sign in</button>
+        </section>
+        <section id="password-action-panel" class="auth-panel hidden">
+          <p id="password-action-eyebrow" class="eyebrow">SECURE ACCOUNT ACTION</p>
+          <h2 id="password-action-title">Choose a password</h2>
+          <p id="password-action-description" class="muted">Use a unique password with at least 12 characters.</p>
+          <form id="password-action-form" class="form">
+            <label>New password<input name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+            <label>Confirm password<input name="confirmPassword" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label>
+            <button id="password-action-submit" class="button button-primary button-wide" type="submit">Save password</button>
+          </form>
+          <p id="password-action-message" class="notice" role="status"></p>
+          <p id="password-action-error" class="error" role="alert"></p>
+          <button class="text-button auth-back" data-auth-panel="login-options" type="button">Back to sign in</button>
+        </section>
+        <section id="verification-panel" class="auth-panel hidden">
+          <p class="eyebrow">EMAIL VERIFICATION</p><h2 id="verification-title">Checking your link</h2>
+          <p id="verification-message" class="muted" role="status">Please wait while we verify your email.</p>
+          <button id="verification-login" class="button button-primary button-wide hidden" type="button">Continue to sign in</button>
+        </section>
+        <p id="auth-notice" class="notice" role="status"></p>
+        <div id="auth-problem" class="error" role="alert"></div>
+        <div class="login-help auth-delivery-note">
+          <strong>Email required</strong>
+          <span>Sign-up, invitations, and password recovery require the workspace email service to be configured.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <aside class="sidebar">
+        <div class="workspace-label">
+          <span class="workspace-avatar" aria-hidden="true">W</span>
+          <span><strong>Workspace</strong><small>Secure support desk</small></span>
+        </div>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="tabs" aria-label="Workspace sections">
+          <button class="tab active" data-view="tickets" type="button"><span class="nav-icon" aria-hidden="true">▤</span>Tickets</button>
+          <button class="tab" data-view="new-ticket" type="button"><span class="nav-icon" aria-hidden="true">＋</span>New ticket</button>
+        </nav>
+        <p class="nav-caption admin-nav-caption hidden">ADMINISTRATION</p>
+        <nav class="tabs admin-tabs hidden" aria-label="Administration">
+          <button class="tab hidden" data-view="users" type="button"><span class="nav-icon" aria-hidden="true">♙</span>Users</button>
+          <button class="tab hidden" data-view="knowledge" type="button"><span class="nav-icon" aria-hidden="true">▧</span>Knowledge base</button>
+          <button class="tab hidden" data-view="integrations" type="button"><span class="nav-icon" aria-hidden="true">⌁</span>Integrations</button>
+        </nav>
+        <div class="sidebar-note">
+          <strong>Human-reviewed by default</strong>
+          <span>Automatic email replies are optional and limited to eligible knowledge-backed cases.</span>
+        </div>
+      </aside>
+
+      <div class="workspace-content">
+        <p id="notice" class="notice" role="status"></p>
+
+        <section id="view-tickets" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SUPPORT INBOX</p>
+              <h1>Tickets</h1>
+              <p class="muted">Review incoming requests and follow their progress.</p>
+            </div>
+            <button id="refresh-tickets" class="button button-secondary" type="button">Refresh</button>
+          </div>
+          <div class="ticket-layout">
+            <div class="card ticket-list-card">
+              <div class="list-heading">
+                <div><h2>All tickets</h2><span id="ticket-count" class="muted"></span></div>
+                <span class="list-live"><span class="online-indicator"></span>Latest</span>
+              </div>
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input id="ticket-search" type="search" placeholder="Search subject or category" aria-label="Search tickets">
+              </label>
+              <div id="ticket-list" class="ticket-list" aria-live="polite"></div>
+            </div>
+            <article id="ticket-detail" class="card ticket-detail" aria-live="polite">
+              <div class="empty-detail">
+                <span class="empty-icon" aria-hidden="true">▤</span>
+                <h2>Select a ticket</h2>
+                <p class="muted">Ticket details and available actions will appear here.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-new-ticket" class="view hidden">
+          <div class="section-heading">
+            <div><p class="eyebrow">CUSTOMER SUPPORT</p><h1>Create a ticket</h1><p class="muted">Add the customer's contact details and describe the issue clearly.</p></div>
+          </div>
+          <div class="card form-card">
+            <div class="form-section-heading"><span class="form-step">01</span><div><h2>Ticket details</h2><p class="muted">Fields marked required must be completed.</p></div></div>
+            <form id="ticket-form" class="form">
+              <div class="form-row">
+                <label>Customer email <span class="required-mark">Required</span>
+                  <input name="customerEmail" type="email" maxlength="255" required placeholder="customer@company.com">
+                  <small>Used only for the approved support reply.</small>
+                </label>
+                <label>Customer reference <span class="optional-mark">Optional</span>
+                  <input name="customerRef" maxlength="255" placeholder="Account or order reference">
+                </label>
+              </div>
+              <label>Subject <span class="required-mark">Required</span>
+                <input name="subject" maxlength="255" required placeholder="A short summary of the issue">
+              </label>
+              <label>Issue details <span class="required-mark">Required</span>
+                <textarea name="body" maxlength="20000" rows="7" required placeholder="What happened? Include any useful context, dates, or steps already tried."></textarea>
+                <small>Sensitive information is protected before AI processing.</small>
+              </label>
+              <div class="form-actions"><span class="muted">The ticket will be analyzed and added to this workspace's inbox.</span><button class="button button-primary" type="submit">Submit ticket</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section id="view-users" class="view hidden">
+          <div class="section-heading">
+            <div><p class="eyebrow">ADMINISTRATION</p><h1>Manage users</h1><p class="muted">Create secure, workspace-scoped accounts for your team.</p></div>
+          </div>
+          <div class="card form-card">
+            <div class="form-section-heading"><span class="form-step">01</span><div><h2>Add a team member</h2><p class="muted">They will receive a one-time invitation link by email.</p></div></div>
+            <form id="user-form" class="form">
+              <div class="form-row">
+                <label>Full name<input name="fullName" maxlength="255" required placeholder="e.g. Jordan Lee"></label>
+                <label>Work email<input name="email" type="email" maxlength="255" required placeholder="jordan@company.com"></label>
+              </div>
+              <div class="form-row">
+                <label>Access role
+                  <select name="role" required>
+                    <option value="AGENT">Agent — review tickets and approve replies</option>
+                    <option value="LEAD">Lead — assign tickets to teams and agents</option>
+                  </select>
+                  <small>Choose the minimum access needed for this person.</small>
+                </label>
+                <div class="muted user-invite-note">They will receive an invitation email and create their own password.</div>
+              </div>
+              <div class="info-callout"><span aria-hidden="true">i</span><span>Only AGENT and LEAD roles can be invited here. New customer accounts use the public workspace signup.</span></div>
+              <div class="form-actions"><span class="muted">Invitations and account changes are audited.</span><button class="button button-primary" type="submit">Send invitation</button></div>
+            </form>
+          </div>
+          <div class="card user-list-card"><div class="list-heading"><div><h2>Workspace users</h2><span class="muted">Manage agent and lead access</span></div><button id="refresh-users" class="button button-secondary" type="button">Refresh</button></div><div id="user-list" class="admin-list"></div></div>
+        </section>
+
+        <section id="view-integrations" class="view hidden">
+          <div class="section-heading">
+            <div><p class="eyebrow">TENANT API ACCESS</p><h1>Integrations</h1><p class="muted">Connect email intake or a CRM using a signed, tenant-specific webhook.</p></div>
+          </div>
+          <div class="card form-card">
+            <div class="form-section-heading"><span class="form-step">01</span><div><h2>Create an intake connection</h2><p class="muted">Credentials are shown only once. Store them in your provider's secret manager.</p></div></div>
+            <form id="integration-form" class="form">
+              <div class="form-row">
+                <label>Source
+                  <select name="source" required><option value="EMAIL">Incoming email</option><option value="CRM">CRM ticket intake</option></select>
+                </label>
+                <label>Connection name<input name="displayName" required maxlength="100" placeholder="e.g. Support mailbox"></label>
+              </div>
+              <div class="info-callout"><span aria-hidden="true">i</span><span>This creates a secure API credential. Your email or CRM provider still needs to send normalized JSON to the endpoint shown.</span></div>
+              <div class="form-actions"><span class="muted">Requests require HMAC signatures and replay-safe event IDs.</span><button class="button button-primary" type="submit">Create integration</button></div>
+            </form>
+          </div>
+          <div id="integration-secret-card" class="card secret-card hidden">
+            <div><p class="eyebrow">COPY THIS SECRET NOW</p><h2>Integration credential created</h2><p class="muted">It cannot be shown again. Rotate it if it is lost or exposed.</p></div>
+            <label>Webhook URL<input id="new-integration-url" readonly></label>
+            <label>Signing secret<input id="new-integration-secret" readonly></label>
+          </div>
+          <div class="card user-list-card"><div class="list-heading"><div><h2>Configured integrations</h2><span class="muted">Each source has its own secret</span></div><button id="refresh-integrations" class="button button-secondary" type="button">Refresh</button></div><div id="integration-list" class="admin-list"></div></div>
+        </section>
+
+        <section id="view-knowledge" class="view hidden">
+          <div class="section-heading">
+            <div><p class="eyebrow">WORKSPACE RESOURCES</p><h1>Knowledge base</h1><p class="muted">Give the assistant trusted guidance to use when preparing ticket drafts.</p></div>
+          </div>
+          <div class="card form-card">
+            <div class="form-section-heading"><span class="form-step">01</span><div><h2>Add support guidance</h2><p class="muted">Upload a policy, FAQ, or troubleshooting guide.</p></div></div>
+            <form id="knowledge-form" class="form">
+              <label>Document title<input name="title" maxlength="255" required placeholder="e.g. Refund and cancellation policy"></label>
+              <label>Choose a PDF or Markdown file
+                <input name="file" type="file" accept=".pdf,.md,application/pdf,text/markdown,text/plain" required>
+                <small>Maximum 10 MB. Personal information is redacted before indexing.</small>
+              </label>
+              <div class="info-callout"><span aria-hidden="true">i</span><span>Documents are only searchable by users in this workspace.</span></div>
+              <div class="form-actions"><span class="muted">PDF and Markdown files are supported.</span><button class="button button-primary" type="submit">Upload and index</button></div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><span>TriageIQ <span class="footer-divider">·</span> Support operations</span><a href="/swagger-ui.html">API documentation</a></footer>
+</body>
+</html>
